@@ -6,6 +6,10 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-05
+
+Primera versión pública (fase 2, v1), en el Marketplace de VS Code.
+
 ### Added
 
 - **Ficha en turquesa:** la cabecera del Marketplace y el icono del libro con `>_` pasan a turquesa, y el README estrena un banner, insignias y las capturas del panel, una categoría, los parámetros, la confirmación de un destructivo y el buscador de la paleta (animadas en WebP). El README se reordena para la tienda: lo esencial primero, una tabla "What's inside" con las 156 categorías por sección, y los textos al día (2,000+ comandos, búsqueda en el idioma de VS Code y Recientes que vuelve a preguntar). `node scripts/export-images.mjs` regenera el icono y el banner.
@@ -39,27 +43,6 @@ Check [Keep a Changelog](http://keepachangelog.com/) for recommendations on how 
 - Cinco categorías nuevas en "Lenguajes y entornos": **Yarn** (los comandos de Yarn 2 o superior lo indican), **Bun**, **Deno**, **TypeScript** (`tsc`, incluido `tsc -b` para referencias de proyecto) y **Gestores de versiones** (nvm, fnm, Volta, Corepack y pyenv). Los ejemplos de nvm usan la sintaxis de nvm-windows en PowerShell y cmd, y activar fnm muestra la línea propia de cada shell. Se detectan por `yarn.lock`, `.yarnrc.yml`, `bun.lock`, `bun.lockb`, `bunfig.toml`, `deno.json`, `deno.jsonc`, `deno.lock`, `tsconfig*.json`, `.nvmrc`, `.node-version` y `.python-version`.
 - Secciones plegables en el panel: "En este proyecto" y después Lenguajes y entornos, Control de versiones, Contenedores e infraestructura, Herramientas e IA… (y "Mis comandos" para las categorías propias). Se despliegan con clic o con → y ←, y el panel recuerda cuáles abriste. Cada categoría del catálogo declara su sección (`section`).
 - Botón **Sponsor** arriba del panel de DevCommands, en todas sus pantallas, que abre GitHub Sponsors en el navegador. También aparece en la ficha de la extensión (campo `sponsor` del manifiesto) y en la sección "Support" del README, además de un enlace junto a su título.
-
-### Changed
-
-- **Repositorio público de la ficha:** los enlaces Repository, Issues y Homepage de la ficha llevan a `github.com/D-veloperscallkevin/devcommands-guide`, con el README, el CHANGELOG, la licencia y las incidencias. El código de la extensión pasa a un repositorio privado: la licencia y el README ya no dicen que es público, y las peticiones de permisos y las correcciones de traducciones se envían como incidencias del repositorio público.
-- **Parámetros más claros:** en la lista, el panel de búsqueda y el buscador de la paleta, cada parámetro del ejemplo se ve como un hueco resaltado con su nombre, por ejemplo `pnpm add [Paquete]`, en lugar de un valor de ejemplo que parecía parte del comando. Los lectores de pantalla leen el nombre y avisan de que el valor lo eliges tú. Al enviar o copiar, el cuadro dice "Paquete: escribe aquí lo que tú quieras." y muestra "Ejemplo: zod". Los textos están en los 11 idiomas. La búsqueda encuentra el comando por el valor de ejemplo y por el nombre del parámetro. "Recientes" sigue mostrando los valores que escribiste y, al reenviar o copiar una de sus entradas, desde el panel o desde la paleta, el cuadro se abre con el valor anterior ya escrito: Enter si te vale, o lo cambias.
-- Al pasar el ratón por un comando, o con el foco en él, ya no aparece el icono de terminal junto a su título. Pulsar el comando, Enter y Espacio lo siguen escribiendo en la terminal sin ejecutarlo.
-- La detección del proyecto reconoce más archivos: `.nvmrc` y `.node-version` (Node), `npm-shrinkwrap.json` (npm), `pnpm-workspace.yaml` (pnpm), y `Containerfile` y `.dockerignore` (Docker). Ya no distingue mayúsculas, así que `dockerfile` cuenta igual en Windows que en Linux. Cada categoría del catálogo declara sus señales en el campo `detect`, que admite comodines (`*.csproj`) y rutas de un nivel (`prisma/schema.prisma`).
-- El catálogo ya no va dentro del código de la extensión: se lee de `dist/catalog/` la primera vez que abres el panel o el buscador, no al arrancar VS Code. Desaparece el encabezado "Todas".
-- El indicador "Ejemplos para: …" pasa a "Terminal: …", en la misma fila que el botón Sponsor, con el nombre del shell en su color (PowerShell azul, bash verde, zsh morado, cmd amarillo, según el tema). El buscador queda más separado de esa fila y de la lista.
-
-### Fixed
-
-- En Linux, la detección del proyecto vuelve a actualizarse al crear o borrar el archivo de una ruta de un nivel cuya carpeta tiene mayúsculas, como `ProjectSettings/ProjectVersion.txt`: el watcher usaba el nombre de la carpeta en minúsculas.
-- Los comandos ya no se escriben en una terminal ocupada por un programa (Claude Code, un servidor de desarrollo…): van a la última terminal libre usada o a una nueva "DevCommands", y "Ejemplos para" sigue a esa terminal. La extensión se activa al terminar el arranque de VS Code para detectarlo desde el principio.
-
-## [1.0.0] - 2026-11-04
-
-Primera versión pública (fase 2, v1), en el Marketplace de VS Code y en Open VSX.
-
-### Added
-
 - Los ejemplos, el texto enviado a la terminal y el copiado usan el shell de la terminal activa (PowerShell, bash, zsh o cmd; Git Bash y WSL cuentan como bash) o, si no hay ninguna, el del perfil por defecto. La vista se actualiza sola al cambiar de terminal o de shell, sin perder la pantalla, la búsqueda ni el foco.
 - Indicador "Ejemplos para: <shell>" en la parte superior de la vista, en los 11 idiomas y anunciado al lector de pantalla cuando cambia.
 - Variante de cmd en los 18 comandos de Terminal (`cd`, `dir /a`, `rmdir /s /q`, `del`, `type`, `findstr`…).
@@ -73,6 +56,12 @@ Primera versión pública (fase 2, v1), en el Marketplace de VS Code y en Open V
 
 ### Changed
 
+- **Repositorio público de la ficha:** los enlaces Repository, Issues y Homepage de la ficha llevan a `github.com/D-veloperscallkevin/devcommands-guide`, con el README, el CHANGELOG, la licencia y las incidencias. El código de la extensión pasa a un repositorio privado: la licencia y el README ya no dicen que es público, y las peticiones de permisos y las correcciones de traducciones se envían como incidencias del repositorio público.
+- **Parámetros más claros:** en la lista, el panel de búsqueda y el buscador de la paleta, cada parámetro del ejemplo se ve como un hueco resaltado con su nombre, por ejemplo `pnpm add [Paquete]`, en lugar de un valor de ejemplo que parecía parte del comando. Los lectores de pantalla leen el nombre y avisan de que el valor lo eliges tú. Al enviar o copiar, el cuadro dice "Paquete: escribe aquí lo que tú quieras." y muestra "Ejemplo: zod". Los textos están en los 11 idiomas. La búsqueda encuentra el comando por el valor de ejemplo y por el nombre del parámetro. "Recientes" sigue mostrando los valores que escribiste y, al reenviar o copiar una de sus entradas, desde el panel o desde la paleta, el cuadro se abre con el valor anterior ya escrito: Enter si te vale, o lo cambias.
+- Al pasar el ratón por un comando, o con el foco en él, ya no aparece el icono de terminal junto a su título. Pulsar el comando, Enter y Espacio lo siguen escribiendo en la terminal sin ejecutarlo.
+- La detección del proyecto reconoce más archivos: `.nvmrc` y `.node-version` (Node), `npm-shrinkwrap.json` (npm), `pnpm-workspace.yaml` (pnpm), y `Containerfile` y `.dockerignore` (Docker). Ya no distingue mayúsculas, así que `dockerfile` cuenta igual en Windows que en Linux. Cada categoría del catálogo declara sus señales en el campo `detect`, que admite comodines (`*.csproj`) y rutas de un nivel (`prisma/schema.prisma`).
+- El catálogo ya no va dentro del código de la extensión: se lee de `dist/catalog/` la primera vez que abres el panel o el buscador, no al arrancar VS Code. Desaparece el encabezado "Todas".
+- El indicador "Ejemplos para: …" pasa a "Terminal: …", en la misma fila que el botón Sponsor, con el nombre del shell en su color (PowerShell azul, bash verde, zsh morado, cmd amarillo, según el tema). El buscador queda más separado de esa fila y de la lista.
 - Requiere VS Code 1.99 o posterior (antes, 1.90).
 - La variante de cmd de "seguir un archivo" usa `Get-Content -LiteralPath` entre comillas simples.
 - Nombre visible "DevCommands Guide" en el Marketplace y en Open VSX. El id sigue siendo `aguilardigital.devcommands`, así que se conservan favoritos, historial y ajustes; la vista y la categoría de la paleta siguen llamándose "DevCommands".
@@ -80,6 +69,11 @@ Primera versión pública (fase 2, v1), en el Marketplace de VS Code y en Open V
 - Licencia propietaria (todos los derechos reservados, uso gratuito) en lugar de MIT. Los componentes de terceros (React y codicons) mantienen sus licencias, recogidas en `ThirdPartyNotices.txt`.
 - Primera versión estable: el paquete deja de marcarse como pre-release.
 - README con capturas y un resumen de lo que ofrece la extensión.
+
+### Fixed
+
+- En Linux, la detección del proyecto vuelve a actualizarse al crear o borrar el archivo de una ruta de un nivel cuya carpeta tiene mayúsculas, como `ProjectSettings/ProjectVersion.txt`: el watcher usaba el nombre de la carpeta en minúsculas.
+- Los comandos ya no se escriben en una terminal ocupada por un programa (Claude Code, un servidor de desarrollo…): van a la última terminal libre usada o a una nueva "DevCommands", y "Ejemplos para" sigue a esa terminal. La extensión se activa al terminar el arranque de VS Code para detectarlo desde el principio.
 
 ## [0.1.0] - 2026-11-02
 
